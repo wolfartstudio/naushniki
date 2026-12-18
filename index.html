@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#101113" name="theme-color"/>
+  <title>Наушники — Андрей Таяс | Мистический триллер</title>
+  <meta content="Они знают путь к любому твоему желанию. Но куда этот путь приведёт тебя? Мистический рассказ Андрея Таяса." name="description"/>
+  <meta content="Наушники — Андрей Таяс" property="og:title"/>
+  <meta content="Они знают путь к любому твоему желанию. Но куда этот путь приведёт тебя?" property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <link rel="icon" href="data:,"/>
+  <style>
+/* Общие размеры, цвет и типографика */
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --deep: #141517;
+  --panel: #1b1b1c;
+  --line: #353638;
+  --text: #f0efee;
+  --muted: #b7b7ba;
+  --red: #cf3448;
+  --light-red: #f18c97;
+  --paper: #eae4d9;
+  --gold: #c5a16a;
+  --quote: #dfc8a5;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "Consolas", "Liberation Mono", monospace;
+  --edge: 24px;
+  --space: clamp(68px, 7vw, 100px);
+  --header: 64px;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: var(--header-offset, var(--header)); scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 Arial, Helvetica, sans-serif }
+figure, p, h1, h2, h3 { margin: 0 }
+img, svg { display: block; max-width: 100%; height: auto }
+a { color: inherit; text-decoration: none }
+button, input { font: inherit; color: inherit; cursor: pointer }
+button { border: 0; background: none; padding: 0 }
+button, a { touch-action: manipulation }
+:where(a, button, input):focus-visible { outline: 2px solid var(--light-red); outline-offset: 4px }
+:where(a, button, input) { scroll-margin-block: 14px }
+:where(p, h1, h2, h3, .label, .small) { overflow-wrap: break-word }
+h1, h2, h3, .callout, .tag, .label, .meta, .caption, .intro p, .hero-panel p, .quote-transition p { text-wrap: balance }
+h2 { font: 400 clamp(2rem, 4.4vw, 3.5rem)/1.12 var(--serif); color: var(--paper); letter-spacing: -.032em }
+h3 { font-size: 1.25rem; line-height: 1.22; letter-spacing: -.018em }
+.label, .identity, .scene-kicker, .ordinal, .index, .num, .waiting, .sequence, .game-charge-label { text-transform: uppercase; letter-spacing: .12em; font-size: .8125rem; line-height: 1.5 }
+.label, .small, .caption, .meta { color: var(--muted) }
+.small, .caption, .meta, .charge-note { font-size: .875rem; line-height: 1.55 }
+.index, .ordinal, .scene-kicker, .num, .waiting, .game-charge-label, .sequence, .top-status, #gamePercent, #chargePercent, .final-charge .small { font-family: var(--mono) }
+.index, .ordinal, .num, .scene-kicker, .red, .system .label, .sequence strong, .final .label.red { color: var(--light-red) }
+.wrap, .top-inner { width: min(1120px, 100% - 2 * var(--edge)); margin-inline: auto }
+.section { padding-block: var(--space); border-bottom: 1px solid #27282a }
+.section-head { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(22px, 2.4vw, 32px) }
+.section-head .index { flex: none; white-space: nowrap; letter-spacing: .06em }
+.section-head::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+.prose { max-width: 66ch; font-size: clamp(1rem, 1.27vw, 1.125rem); line-height: 1.74; color: #d6d5d6 }
+.prose p, .literary p, .detail p, .person p { text-wrap: pretty }
+.prose p + p, .person p + p { margin-top: 1em }
+.callout { color: var(--quote); font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.4; letter-spacing: -.016em; font-weight: 700 }
+.intro, .caption { text-align: center }
+.caption { margin-top: 12px }
+.skip { position: fixed; top: -150px; left: 16px; padding: 10px 16px; color: var(--bg); background: var(--paper); z-index: 100 }
+.skip:focus { top: 10px }
+.btn, .textlink, .motion-toggle, .brand, .nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px }
+.btn {
+  min-height: 52px; padding: 12px 28px; gap: 20px; border-radius: 100px; border: 1px solid transparent;
+  color: white; background: var(--red); font-weight: 700; line-height: 1.35;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn span { font-size: 1.25em; font-weight: 400 }
+.btn.secondary { background: transparent; border-color: #646467 }
+.textlink, .motion-toggle { color: var(--muted); text-decoration: underline; text-underline-offset: .32em; text-decoration-color: #747478 }
+.textlink { font-size: .9375rem }
+.motion-toggle { font-size: .875rem }
+.motion-toggle[aria-disabled=true] { cursor: default; text-decoration: none }
+@media (hover:hover) {
+  .btn:hover { background: #b8293e; transform: translateY(-2px); box-shadow: 0 8px 24px #8a152939 }
+  .btn.secondary:hover { background: #29292c; box-shadow: none }
+  .textlink:hover, .motion-toggle:not([aria-disabled]):hover, .nav a:hover { color: #fff; text-decoration-color: currentColor }
+}
+.btn:active { transform: translateY(1px) }
+
+/* Навигация и три независимых представления заряда */
+.top { position: sticky; z-index: 20; top: 0; background: #101113fa; box-shadow: 0 1px #323235 }
+.top-inner { display: flex; align-items: center; min-height: var(--header); gap: clamp(14px, 2vw, 28px) }
+.brand { font-size: .875rem; font-weight: 700; letter-spacing: .1em; gap: 9px }
+.brand::before { content: ""; width: 8px; height: 8px; background: var(--red); border-radius: 50%; box-shadow: 0 0 12px #cf344888 }
+.nav { margin-inline: auto; display: flex; gap: clamp(16px, 2vw, 28px); font-size: .875rem; color: var(--muted) }
+.nav a { position: relative; white-space: nowrap }
+.nav a[aria-current] { color: #fff }
+.nav a[aria-current]::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--red) }
+.nav a:last-child { color: var(--text); font-weight: 700 }
+.menu-toggle { display: none }
+.top-status { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: .875rem }
+#topPercent, #gamePercent { min-width: 4ch; text-align: right }
+.top-motion { min-width: 10em; white-space: nowrap; gap: 9px }
+.top-motion::before { content: ""; width: 3px; height: 12px; border-inline: 3px solid currentColor }
+.paused .top-motion::before { width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: none }
+.bars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px }
+.bar { height: 16px; border-radius: 4px; background: var(--red); transition: background-color .32s, box-shadow .32s }
+.bar.off { background: #39393c }
+.top-status .bars { width: 78px; gap: 3px }
+.top-status .bar { height: 12px; border-radius: 1px }
+.top-status .bar:not(.off), .game .bar:not(.off) { box-shadow: 0 0 7px #cf344832 }
+
+/* 01. Исходная кардиограмма и панель */
+.hero { padding: clamp(20px, 2.3vw, 32px) 0 clamp(52px, 5vw, 72px) }
+.hero-panel, .charge-panel, .system, .game { border: 1px solid #3a3a3c; border-radius: 20px; background: var(--panel) }
+.hero-panel {
+  padding: 24px clamp(20px, 4vw, 46px) 28px; text-align: center;
+  background: linear-gradient(180deg,#1b1b1cda,#1b1b1cee), url('assets/graphite.webp') var(--panel);
+  box-shadow: inset 0 1px #ffffff04, 0 14px 56px #0002;
+}
+.identity { font-size: clamp(.8125rem, 1.13vw, 1rem); color: #cecdce; text-align: left; letter-spacing: .065em }
+.hero-panel h1 { margin: 16px auto 10px; font-size: clamp(2rem, 5.1vw, 3.85rem); line-height: 1.08; letter-spacing: .064em; padding-left: .064em }
+.signal { width: 100%; margin: auto; overflow: visible; color: var(--red); fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round }
+.hero-signal { max-width: 1000px }
+.signal-path { stroke-width: clamp(1.8px, .3vw, 4px); vector-effect: non-scaling-stroke }
+.signal-glow { stroke-width: 10; filter: blur(5px); opacity: .2 }
+.signal-scan { stroke: #ff9b9e; stroke-width: 2.5; stroke-dasharray: 52 1580; animation: scan 5.2s linear infinite; opacity: .85 }
+.final-charge .bar:first-child { animation: led-breathe 4.2s ease-in-out infinite }
+.hero-hook { margin-top: 14px; font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -.018em }
+.hero-question { font-size: clamp(1.125rem, 1.85vw, 1.5rem); color: #cecdcf; margin: 8px 0 20px; line-height: 1.4 }
+.hero-quote { padding: 20px 0 12px; border-top: 1px solid #414143; color: var(--paper); font-size: 1.125rem; line-height: 1.44 }
+.hero-description .unbroken { white-space: nowrap }
+.hero-description { max-width: 680px; margin-inline: auto; color: #c1c0c3; line-height: 1.55 }
+.hero-cta { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 22px 0 16px }
+.meta { letter-spacing: .012em; font-size: .8125rem }
+.hero-lower { display: grid; grid-template-columns: 162px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 24px }
+.book { width: 100%; border-radius: 3px; margin-inline: auto; box-shadow: 0 12px 36px #0006 }
+.charge-panel { border-radius: 16px; padding: 20px 24px }
+.charge-row, .charge-note { display: flex; align-items: center; gap: 10px; justify-content: space-between }
+.charge-row { margin-bottom: 12px }
+.charge-panel .label { color: var(--text) }
+.charge-panel .bar { height: 32px }
+.charge-note { margin-top: 9px; color: var(--muted) }
+.charge-title { font-weight: 700 }
+#sectionSlider { display: block; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; touch-action: pan-y }
+#sectionSlider::-webkit-slider-runnable-track { background: #48484b; height: 6px; border-radius: 8px }
+#sectionSlider::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #f0efee; margin-top: -6px; box-shadow: 0 0 0 4px #ffffff0d }
+#sectionSlider::-moz-range-track { background: #48484b; height: 6px; border-radius: 8px }
+#sectionSlider::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #f0efee }
+
+/* 02. Реплики и сигналы */
+.system, .game { background: var(--deep); margin-inline: auto; border-color: var(--line) }
+.system { max-width: 800px; padding: clamp(36px, 4vw, 56px) clamp(24px, 5vw, 64px) 32px }
+.system h2 { font-size: clamp(1.85rem, 3.4vw, 2.85rem); max-width: 24ch; margin: 0 auto 20px; line-height: 1.18 }
+.system .callout { margin-bottom: 24px; font-size: clamp(1.15rem, 1.9vw, 1.45rem) }
+.system .sequence { color: var(--muted); font-size: .9375rem; text-transform: none; letter-spacing: 0; margin-top: 6px }
+.system .sequence:last-of-type { margin: 26px 0 6px; letter-spacing: .1em }
+.audio-signal, .signal-divider, .response-signal { margin-inline: auto }
+.signal-graphic, .player-wave { width: 100% }
+.player-wave > g > g { transform-box: view-box; transform-origin: 0 50% }
+.speech-connection { max-width: 520px; margin-block: 22px 28px }
+.speech-voice { width: min(100%, 310px) }
+.breathing-signal { animation: audio-breathe 3.8s ease-in-out infinite; transform-origin: center }
+.speech-voice .breathing-signal { animation-delay: -1.5s }
+.signal-divider { width: calc(100% - 2 * var(--edge)) }
+.divider-audio { max-width: 480px }
+.divider-ecg { max-width: 620px; margin-bottom: clamp(28px, 4vw, 56px) }
+.divider-eq { max-width: 380px; margin-top: 24px }
+#about, #characters { border: 0; padding-bottom: clamp(30px, 4vw, 56px) }
+#device { padding-top: clamp(38px, 4vw, 64px) }
+
+/* Панорамы. Графика маршрута содержится только в самой иллюстрации. */
+.story-scene { position: relative; overflow: hidden; isolation: isolate; background: #090909 }
+.scene-image { width: 100%; aspect-ratio: 2.34; object-fit: cover; object-position: 50% 60% }
+.scene-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 20%, transparent 86%, #10111399); pointer-events: none }
+.city-scene .scene-image { aspect-ratio: 2.16; object-position: 50% 63% }
+.city-scene .scene-shade { background: linear-gradient(90deg, #080809e3, #0808098c 31%, transparent 48%), linear-gradient(0deg, var(--bg), transparent 16%) }
+.city-scene figcaption { position: absolute; top: 50%; transform: translateY(-50%); left: max(var(--edge), 6vw); width: min(29%, 420px); color: var(--paper) }
+.scene-kicker { display: block; margin-bottom: 16px; letter-spacing: .14em; color: #f6a7af }
+.city-scene p { font: clamp(1.75rem, 3.5vw, 3.45rem)/1.1 var(--serif); letter-spacing: -.025em; text-wrap: balance }
+.city-scene p span { display: block }
+.quote-transition { padding: clamp(44px, 5vw, 72px) 0; text-align: center; border-block: 1px solid #302629; background: linear-gradient(90deg,#101113de,#1a1314c9,#101113de), url('assets/graphite.webp') }
+.quote-transition p { margin: auto; max-width: 35ch; font: clamp(1.75rem, 3.45vw, 3.05rem)/1.16 var(--serif); letter-spacing: -.025em; color: var(--quote) }
+.fading-led { width: min(86%, 450px); margin: 28px auto 0 }
+
+/* 03. Портрет и аннотация */
+.about-title, .device-head h2, #characters h2 { margin-bottom: clamp(24px, 3vw, 40px) }
+.about-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.25fr); gap: 40px clamp(28px, 3.4vw, 48px); align-items: center }
+.sergey-image, .person-crop, .device-art { width: 100%; border-radius: 3px; object-fit: contain }
+.sergey-image { box-shadow: 0 16px 52px #0006 }
+.about-second { grid-column: 1 / -1; margin: 0 auto; max-width: 70ch }
+.about-second .callout { margin-top: 1.2em }
+
+/* 04. Устройство */
+.device-visual { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 36px 42px }
+.device-head { grid-column: 1 / -1 }
+.device-head h2 { margin-bottom: 24px }
+.device-head .prose { max-width: 77ch }
+.device-head .prose p + p { margin-top: .6em }
+.device-visual figure { position: relative }
+.device-light { pointer-events: none; position: absolute; inset: 9% 16% 24%; background: radial-gradient(ellipse, #ce333520, transparent 58%); animation: light 5.2s ease-in-out infinite }
+.device-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px }
+.detail { background: var(--deep); border: 1px solid var(--line); border-radius: 8px; padding: clamp(14px,1.5vw,22px) }
+.num { letter-spacing: .07em }
+.detail h3 { font-size: 1.1875rem; margin: 14px 0 10px }
+.detail p { color: #c2c2c4; line-height: 1.55 }
+.unknown { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); margin-top: 36px; font-size: .9375rem; color: var(--muted) }
+.unknown strong { display: block; color: var(--light-red); font: normal .875rem/1.75 var(--mono); letter-spacing: .08em; margin-top: 4px }
+
+/* 05. Ответ устройства */
+.game { max-width: 800px; padding: clamp(20px, 3vw, 36px) }
+.game-charge-label { margin-left: auto; font-size: .8125rem; letter-spacing: .08em; color: var(--muted) }
+#gamePercent { font-size: 1rem; color: var(--text) }
+.game h2 { margin-top: clamp(24px, 3vw, 32px); text-align: center; font: 700 clamp(1.25rem, 2.35vw, 1.625rem)/1.3 Arial, sans-serif; color: var(--text); letter-spacing: -.018em }
+.prompt { margin: 8px 0 20px; text-align: center; color: var(--muted) }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px }
+.choice {
+  min-height: 112px; padding: 14px 6px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 8px; border: 1px solid #48484c; border-radius: 8px;
+  font-weight: 700; line-height: 1.3; transition: background-color .25s, border-color .25s;
+}
+.wish-icon { width: 52px; height: 52px; object-fit: contain; filter: brightness(1.48); transition: filter .25s, transform .25s }
+@media (hover:hover) {
+  .choice:hover { background: #1f1f22; border-color: #78787a }
+  .choice:hover .wish-icon { filter: brightness(1.85); transform: scale(1.06) }
+}
+.choice[aria-pressed=true] { border-color: var(--light-red); background: #26191d; box-shadow: inset 0 0 0 1px var(--red) }
+.choice[aria-pressed=true] .wish-icon { filter: brightness(1.85) drop-shadow(0 0 6px #d7293566) }
+.reply { scroll-margin-bottom: 24px; border-top: 1px solid #414145; margin-top: 24px; padding-top: 22px; text-align: center }
+.waiting { color: var(--muted); letter-spacing: .08em }
+.answer-copy { animation: appear .45s ease-out }
+.answer-copy h3 { margin-top: 8px }
+.response-signal { width: min(65%, 200px); margin-block: 10px }
+.answer-copy p { max-width: 52ch; margin: auto; text-wrap: balance }
+.reply .red { margin-block: 12px 16px; font-weight: 700; text-wrap: balance }
+.reply .btn { width: 100%; min-height: 46px; padding-block: 10px; font-size: .9375rem }
+
+/* 06. Лица и голоса */
+.characters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--line) }
+.person { padding: 28px clamp(18px, 2vw, 30px) 36px }
+.person + .person { border-left: 1px solid var(--line) }
+.ordinal { display: block; margin-bottom: 18px; letter-spacing: .08em }
+.character-art { aspect-ratio: 475 / 420; display: grid; align-items: center; margin-bottom: 24px }
+.character-art svg { width: min(100%, 272px); margin: auto }
+.person h3 { font-size: clamp(1.75rem, 2.6vw, 2.125rem); margin-bottom: 10px }
+.person .tag { font-weight: 700; color: var(--paper); line-height: 1.44; min-height: 2.88em }
+.person p { color: #c7c7c9 }
+
+/* 07–10. Переход к чтению */
+.interlude, .final { padding-top: 0 }
+.interlude { background: #141314; text-align: center }
+.price-scene, .final-scene { margin-bottom: clamp(48px, 6vw, 88px) }
+.price-scene .scene-image { object-position: 50% 82% }
+.price-scene .scene-shade { background: linear-gradient(0deg,#141314,transparent 12%,transparent 88%,#101113) }
+.interlude h2 { max-width: 1050px; margin: 0 auto 36px; font-size: clamp(1.9rem, 4vw, 3.15rem); line-height: 1.18 }
+.interlude .prose { margin: auto; max-width: 69ch }
+.interlude .prose .callout { margin-block: 1.35em; max-width: 32ch; margin-inline: auto }
+.interlude .prose p { text-wrap: balance }
+.excerpt {
+  max-width: 816px; margin: auto; padding: clamp(30px, 5.4vw, 68px);
+  color: var(--paper); border: 1px solid #403b35; border-radius: 5px;
+  background: linear-gradient(#1b1a19e3,#1b1a19e3), url('assets/graphite.webp') var(--panel);
+}
+.excerpt h2 { color: var(--quote); font-size: clamp(1.85rem, 3.45vw, 2.75rem); margin-bottom: .85em }
+.literary { font: clamp(1.125rem, 1.7vw, 1.25rem)/1.8 var(--serif) }
+.literary p + p { margin-top: .9em }
+.literary .omission { color: var(--gold); text-align: center; letter-spacing: .12em }
+.excerpt-footer { border-top: 1px solid #49423b; margin-top: 32px; padding-top: 28px }
+.excerpt-footer .btn { margin-top: 24px }
+.author-box { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 24px 48px; padding: 16px 0 }
+.author-box h2 { font-size: clamp(2.6rem, 5vw, 4.25rem) }
+.author-box .callout { font-size: clamp(1.12rem, 1.8vw, 1.4rem); margin-top: 14px }
+.final-scene .scene-image { object-position: 54% 50% }
+.final .intro { margin: auto; max-width: 842px; font-size: 1.125rem }
+.final .intro h2 { margin-block: 16px 24px }
+.final .intro p + p { margin-top: 14px }
+.final .book { width: min(72%, 246px); margin: 36px auto 32px }
+.final .intro .book-title { font-size: clamp(2.25rem, 4.1vw, 3.3rem); letter-spacing: .04em; margin-bottom: 10px }
+.final .btn { margin-top: 22px; min-width: min(100%, 240px) }
+
+.final-charge { max-width: 240px; margin: 40px auto 0; text-align: center }
+.final-charge .bars { gap: 6px; margin-bottom: 8px }
+.final-charge .bar { height: 9px; border-radius: 2px }
+.final-charge .small { font-size: .8125rem; letter-spacing: .08em }
+.final-charge .signal { margin-top: 12px; opacity: .75 }
+.final-charge .signal-path { stroke-width: 1.25px }
+.final .closing { color: var(--quote); font: italic 1.25rem/1.5 var(--serif); margin: 12px auto 0; max-width: 46ch }
+.footer { padding: 20px 0 36px; color: var(--muted); font-size: .875rem }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between }
+
+/* Планшет и компактное меню */
+@media (max-width: 1090px) {
+  .top-motion { min-width: 44px; font-size: 0; gap: 0 }
+  .top-inner { gap: 12px }
+  .device-visual { grid-template-columns: 1fr 1fr; gap: 32px }
+  .device-head { grid-column: auto }
+  .device-grid { grid-column: 1 / -1 }
+  .device-head h2 { font-size: clamp(2rem, 4vw, 2.7rem) }
+  .person { padding-inline: 18px }
+  .author-box { grid-template-columns: .8fr 1.2fr; gap: 32px }
+}
+@media (max-width: 880px) {
+  :root { --header: 56px }
+  .menu-toggle:focus-visible, .top-motion:focus-visible { outline-offset: -2px }
+  .menu-toggle { display: grid; width: 44px; height: 44px; place-content: center; gap: 6px; order: 3 }
+  .menu-toggle::before, .menu-toggle::after { content: ""; width: 22px; height: 2px; background: currentColor; transition: transform .2s }
+  .menu-toggle[aria-expanded=true]::before { transform: translateY(4px) rotate(45deg) }
+  .menu-toggle[aria-expanded=true]::after { transform: translateY(-4px) rotate(-45deg) }
+  .top-status { margin-left: auto; margin-right: 7px }
+  .top-inner { gap: 4px }
+  .nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--deep);
+    padding: 8px var(--edge) 16px; border-block: 1px solid var(--line); box-shadow: 0 24px 40px #0009;
+    max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .menu-toggle[aria-expanded=true] + .nav { display: grid; gap: 0 }
+  .nav a { justify-content: start; min-height: 48px; font-size: 1rem }
+  .nav a + a { border-top: 1px solid var(--line) }
+  .nav a:last-child { color: var(--light-red) }
+  .nav a[aria-current]::after { display: none }
+  .hero-lower { gap: 18px }
+  .hero-panel h1 { font-size: 2.75rem }
+  .about-grid { gap: 24px; grid-template-columns: 1fr 1.22fr }
+  .about-first { display: contents }
+  .about-first > p { grid-column: 1 }
+  .about-first > p + p { margin: 0 }
+  .about-first > p:nth-child(n+3) { grid-column: 1/-1; max-width: none }
+  .about-first > .callout { text-align: center; font-size: 1.45rem }
+  .sergey-figure { grid-column: 2; grid-row: 1 / 3 }
+  .about-second { max-width: none }
+  .characters { grid-template-columns: 1fr }
+  .person { display: grid; grid-template-columns: minmax(180px, .78fr) 1.22fr; gap: 0 28px; padding: 28px 0 }
+  .person + .person { border-left: 0; border-top: 1px solid var(--line) }
+  .person > :not(.character-art) { grid-column: 2 }
+  .person .tag { min-height: 0 }
+  .character-art { grid-column: 1; grid-row: 1 / 6; margin: 0; align-self: center }
+  .ordinal { margin-bottom: 10px }
+  .author-box { display: block; max-width: 66ch; padding: 0; margin: auto }
+  .author-box .prose { margin-top: 24px }
+}
+@media (max-width: 700px) {
+  :root { --edge: 16px; --space: 64px }
+  .section-head { gap: 10px }
+  .section-head .label, .index, .ordinal, .num, .scene-kicker, .game-charge-label, .game .label { font-size: .75rem; letter-spacing: .075em }
+  .section-head .label { text-wrap: initial }
+  .brand { font-size: .8125rem; letter-spacing: .075em; gap: 6px }
+  .top-inner { margin-right: 8px; width: calc(100% - var(--edge) - 8px) }
+  .top-status { font-size: .8125rem; gap: 5px }
+  .top-status .bars { width: 58px; gap: 2px }
+  .top-status .bar { height: 10px }
+  .hero { padding-top: 18px }
+  .hero-panel { padding: 18px 16px 22px; border-radius: 16px }
+  .hero-panel h1 { font-size: clamp(1.85rem, 9vw, 2.75rem); margin-block: 22px 14px }
+  .identity { font-size: .75rem; letter-spacing: .045em }
+  .hero-hook { margin-top: 16px; font-size: clamp(1.2rem, 5.6vw, 1.6rem); line-height: 1.28 }
+  .hero-question { margin: 8px 0 16px; font-size: 1.0625rem }
+  .hero-quote { font-size: 1.0625rem; padding-block: 16px 12px }
+  .hero-description { font-size: 1rem; line-height: 1.5 }
+  .hero-cta { flex-direction: column; gap: 4px; margin: 20px 0 10px }
+  .hero-cta .btn, .final .btn { width: min(100%, 340px) }
+  .meta { font-size: .75rem; letter-spacing: 0 }
+  .meta .genre, .meta .duration { white-space: nowrap }
+  .hero-lower { grid-template-columns: 1fr; gap: 22px }
+  .hero-book .book { max-width: 162px }
+  .charge-panel { padding: 18px 16px }
+  .charge-panel .bar { height: 26px }
+  .charge-panel .label { font-size: .75rem; letter-spacing: .08em }
+  .charge-note { font-size: .8125rem }
+  .system { padding: 30px 16px 20px }
+  .system h2 { font-size: clamp(1.55rem, 6.8vw, 2rem); line-height: 1.2 }
+  .system .callout { margin-bottom: 16px }
+  .speech-connection { margin-block: 22px }
+  .city-scene { display: grid; background: #0c0d0e }
+  .city-scene .scene-image { aspect-ratio: 1.36; object-position: 51% 50% }
+  .city-scene .scene-shade { bottom: auto; width: 100%; aspect-ratio: 1.36; background: linear-gradient(0deg, #0c0d0e, transparent 30%) }
+  .city-scene figcaption { width: auto; position: relative; top: auto; left: auto; transform: none; margin: -8vw var(--edge) 0; padding: 0 4px 32px }
+  .city-scene p { font-size: clamp(1.45rem, 6.95vw, 2.5rem) }
+  .scene-kicker { margin-bottom: 10px }
+  .about-grid, .device-visual { display: flex; flex-direction: column; align-items: stretch; gap: 20px }
+  .sergey-figure { order: -1 }
+  .about-first { display: block }
+  .about-first > p + p { margin-top: 1em }
+  .about-first > .callout { text-align: left; font-size: 1.2rem }
+  .device-visual figure { width: min(100%, 460px); margin: auto }
+  .device-grid { gap: 10px }
+  .detail { padding: 18px }
+  .detail h3 { margin: 10px 0 6px; text-wrap: initial }
+  .unknown { margin-top: 24px; grid-template-columns: 1fr; padding-top: 16px; gap: 12px }
+  .unknown div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 14px; flex-wrap: wrap }
+  .unknown strong { margin: 0; font-size: .8125rem }
+  .quote-transition p { font-size: clamp(1.6rem, 6.4vw, 2rem) }
+  .divider-eq { width: min(84%, 320px); margin-top: 20px }
+  .game { padding: 20px 16px }
+  .game .charge-row { flex-wrap: wrap; gap: 5px 10px }
+  .game .charge-row .label { width: 100% }
+  .game-charge-label { margin: 0 }
+  .game .bar { height: 14px }
+  .choices { gap: 8px }
+  .choice { font-size: .9375rem; min-height: 102px; padding: 12px 6px }
+  .wish-icon { width: 44px; height: 44px }
+  .reply { padding-top: 18px; margin-top: 18px }
+  .person { display: block }
+  .ordinal { margin-bottom: 16px }
+  .character-art { margin: 0 auto 20px; width: min(100%, 340px) }
+  .person + .person .character-art { aspect-ratio: auto; min-height: 115px }
+  .person .speech-voice { max-width: 300px }
+  .price-scene .scene-image, .final-scene .scene-image { aspect-ratio: 1.34 }
+  .price-scene .scene-image { object-position: 38% center }
+  .interlude h2 { margin-bottom: 26px; line-height: 1.15 }
+  .interlude .prose p { text-wrap: pretty }
+  .excerpt { padding: 28px 18px }
+  .literary { line-height: 1.76 }
+  .excerpt-footer .btn { width: 100%; padding-inline: 12px; gap: 12px }
+  .final .intro { font-size: 1rem }
+  .final .book { max-width: 208px }
+  .footer .wrap { flex-direction: column; text-align: center; gap: 4px }
+}
+@media (max-width: 539px) {
+  .device-grid { grid-template-columns: 1fr }
+  .unknown div { display: grid; gap: 0 }
+}
+@media (max-width: 435px) {
+  .meta .meta-dot { display: none }
+  .meta .duration { display: block }
+  .meta .duration + br { display: none }
+}
+@media (max-width: 359px) {
+  .top-inner { gap: 0 }
+  .brand { letter-spacing: .04em; font-size: .75rem }
+  .top-status .bars { width: 44px }
+  .top-status { font-size: .75rem }
+  .section-head { gap: 8px }
+  .section-head .label { letter-spacing: .045em }
+  .identity { letter-spacing: 0; text-align: center; text-wrap: balance }
+  .hero-panel { padding: 16px 12px 20px }
+  .hero-panel h1 { margin-block: 16px 10px }
+  .hero-hook { font-size: 1.15rem }
+  .hero-quote { font-size: 1rem }
+  .hero-description { text-wrap: pretty }
+  .charge-note { gap: 4px; font-size: .75rem }
+  .game { padding-inline: 12px }
+  .choice { font-size: .875rem }
+  .excerpt { padding-inline: 14px }
+  .excerpt-footer .btn { font-size: .9375rem; gap: 8px }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+  .hero { padding-top: 18px }
+  .hero-panel { padding-block: 16px }
+  .hero-panel h1 { font-size: clamp(2rem, 6.5vh, 3.4rem); margin-block: 8px }
+  .hero-signal { max-width: min(100%, 106vh) }
+  .hero-hook { margin-top: 10px }
+  .hero-question { margin-block: 6px 14px }
+  .hero-quote { padding-block: 14px 10px }
+  .hero-cta { margin-block: 14px 10px }
+}
+
+@media (max-width: 700px) and (max-height: 710px) {
+  .hero { padding-top: 10px }
+  .hero-panel { padding-block: 12px }
+  .hero-panel h1 { margin-block: 10px 6px }
+  .hero-hook { margin-top: 12px }
+  .hero-question { margin: 6px 0 12px }
+  .hero-quote { padding-block: 10px }
+  .hero-description { line-height: 1.4 }
+  .hero-cta { margin-top: 12px }
+  .hero-cta .btn { min-height: 48px; padding-block: 8px }
+}
+@media (max-width: 359px) and (max-height: 610px) {
+  :root { --header: 48px }
+  .hero { padding-top: 8px }
+  .hero-panel { padding-block: 9px 16px }
+  .hero-panel h1 { margin-block: 8px 4px }
+  .hero-quote { padding-block: 7px }
+  .hero-description { line-height: 1.32 }
+  .hero-cta { margin-top: 10px }
+}
+/* Скан ЭКГ, голос и проявление сцен */
+@keyframes scan { from { stroke-dashoffset: 52 } to { stroke-dashoffset: -1580 } }
+@keyframes led-breathe { 50% { box-shadow: 0 0 12px #cf34487a; opacity: .88 } }
+@keyframes light { 50% { opacity: .18 } }
+@keyframes audio-breathe { 0%, 100% { transform: scaleY(.96); opacity: .92 } 50% { transform: scaleY(1.035); opacity: 1 } }
+@keyframes appear { from { opacity: .72; transform: translateY(5px) } }
+@keyframes image-reveal { from { opacity: .76 } }
+.reveal-in .scene-image, .reveal-in .sergey-image { animation: image-reveal 1.15s ease-out }
+.reveal-in .system :is(.sequence, h2, .callout) { animation: appear .65s ease-out }
+.paused *, .paused *::before, .paused *::after { animation: none !important; transition: none !important }
+html:has(.paused) { scroll-behavior: auto }
+.paused .signal-scan { visibility: hidden }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .signal-scan { visibility: hidden }
+  .motion-toggle[aria-disabled=true] { display: none }
+}
+@media (forced-colors: active) {
+  .bar { border: 1px solid CanvasText; background: CanvasText; forced-color-adjust: none }
+  .bar.off { background: Canvas }
+  .btn, .choice { border-color: ButtonText }
+  .choice[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -5px }
+  #sectionSlider { appearance: auto }
+}
+  </style>
+  <noscript>
+    <style>
+      .motion-toggle, .menu-toggle, .charge-panel, .top-status, .choices, .prompt, #reply { display: none }
+      .hero-lower { display: block }
+      .hero-book { max-width: 180px; margin: auto }
+      .nav { margin-inline: auto 0 }
+      .top-inner { justify-content: center }
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip" href="#about">Перейти к содержанию</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#start">НАУШНИКИ</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Открыть навигацию"></button>
+      <nav id="navigation" aria-label="Навигация" class="nav">
+        <a href="#about">О рассказе</a>
+        <a href="#characters">Персонажи</a>
+        <a href="#excerpt">Фрагмент</a>
+        <a href="#author">Об авторе</a>
+        <a data-story href="https://www.litres.ru/book/andrey-tayas/naushniki-72807082/">Читать рассказ</a>
+      </nav>
+      <div role="group" aria-label="Заряд при прокрутке" class="top-status">
+        <div aria-hidden="true" class="bars" data-scroll-bars="">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <span id="topPercent">100%</span>
+      </div>
+      <button class="motion-toggle top-motion" data-motion="" type="button">Остановить сигнал</button>
+    </div>
+  </header>
+  <main>
+    <section tabindex="-1" class="section hero" data-title="Первый контакт" id="start">
+      <div class="wrap">
+        <div class="hero-panel">
+          <div class="identity">АНДРЕЙ ТАЯС • МИСТИЧЕСКИЙ ТРИЛЛЕР</div>
+          <h1>НАУШНИКИ</h1>
+          <div class="wave" data-wave="ecg-hero">
+            <svg class="signal hero-signal" viewBox="-3 -25 1006 190" aria-hidden="true">
+              <path class="signal-glow" d="M0 60 H250 L283 32 L316 104 L349 0 L382 140 L415 26 L448 74 L481 44 L514 64 L547 -12 L580 153 L613 37 L646 80 L679 60 H1000"/>
+              <path class="signal-path" d="M0 60 H250 L283 32 L316 104 L349 0 L382 140 L415 26 L448 74 L481 44 L514 64 L547 -12 L580 153 L613 37 L646 80 L679 60 H1000"/>
+              <path class="signal-scan" d="M0 60 H250 L283 32 L316 104 L349 0 L382 140 L415 26 L448 74 L481 44 L514 64 L547 -12 L580 153 L613 37 L646 80 L679 60 H1000"/>
+            </svg>
+          </div>
+          <p class="hero-hook">Они знают путь к любому твоему желанию.</p>
+          <p class="hero-question">Но куда этот путь приведёт тебя?</p>
+          <p class="hero-quote">«Скажите, что вы хотите, пожалуйста».</p>
+          <p class="hero-description">Обычные беспроводные наушники. Необычный голосовой ассистент. Возможность получить всё, о чём ты <span class="unbroken">когда-либо</span> мечтал. Достаточно лишь сказать, чего ты хочешь.</p>
+          <div class="hero-cta">
+            <a data-story class="btn" href="https://www.litres.ru/book/andrey-tayas/naushniki-72807082/">Читать рассказ <span aria-hidden="true">→</span></a>
+            <a class="textlink" href="https://www.litres.ru/static/reader/text/index.html?baseurl=/pub/t/72807082.&amp;file=151487822&amp;art=72807082&amp;trials=1&amp;user=0&amp;price=109&amp;texttrialbutton=%D0%9A%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%20109%C2%A0%E2%82%BD&amp;uilang=ru" target="_blank" rel="noopener noreferrer" aria-label="Прочитать фрагмент на Литрес (в новой вкладке)">Прочитать фрагмент</a>
+          </div>
+          <div class="meta">Мистика • <span class="genre">Технологический хоррор</span><span class="meta-dot"> • </span><span class="duration">Около 30 минут чтения</span><br/>18+ • Содержит нецензурную брань</div>
+        </div>
+        <div class="hero-lower">
+          <figure class="hero-book">
+            <img width="1536" height="2048" alt="Оригинальная обложка рассказа «Наушники» Андрея Таяса" class="book" decoding="async" src="assets/cover.webp"/>
+          </figure>
+          <div role="group" aria-label="Навигация по разделам" class="charge-panel">
+            <div class="charge-row">
+              <span class="label">Заряд устройства</span>
+              <strong id="chargePercent">100%</strong>
+            </div>
+            <div aria-hidden="true" class="bars" data-scroll-bars="">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+            <div class="charge-note">
+              <span id="sectionNumber">Экран 1 из 10</span>
+              <span id="chargeStatus">Устройство активно</span>
+            </div>
+            <input aria-label="Перейти к разделу" id="sectionSlider" max="10" min="1" step="1" type="range" value="1"/>
+            <div class="charge-title" id="sectionTitle">Первый контакт</div>
+            <div class="small">Прокручивай страницу или выбирай раздел ползунком.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section tabindex="-1" class="section" data-title="Подключение" id="connection">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">02 / 10</span>
+          <span class="label">Подключение</span>
+        </div>
+        <div class="system intro">
+          <span class="label">Устройство обнаружено</span>
+          <p class="sequence">Соединение установлено</p>
+          <div class="audio-signal speech-connection">
+            <!-- assets/audio-wave-dense.svg · верх и низ каждого штриха движутся вместе -->
+            <svg class="player-wave" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 132" width="540" height="132">
+            <defs>
+             <linearGradient id="connection-signal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+              <stop offset="0" stop-color="#8d2633"/><stop offset=".48" stop-color="#f26b61"/><stop offset="1" stop-color="#d83d47"/>
+             </linearGradient>
+             <linearGradient id="connection-fade" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+             <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/>
+             </linearGradient>
+             <mask id="connection-edge"><rect width="540" height="132" fill="url(#connection-fade)"/></mask>
+            </defs>
+            <g mask="url(#connection-edge)" fill="url(#connection-signal)">
+              <g><rect x="8.22" y="62.68" width="3.22" height="2.22" rx="0.70" opacity="0.69"/><rect x="8.22" y="67.10" width="3.22" height="1.93" rx="0.70" opacity="0.69"/></g>
+              <g><rect x="13.87" y="62.27" width="3.22" height="2.63" rx="0.70" opacity="0.69"/><rect x="13.87" y="67.10" width="3.22" height="2.65" rx="0.70" opacity="0.69"/></g>
+              <g><rect x="19.53" y="61.04" width="3.22" height="3.86" rx="0.70" opacity="0.70"/><rect x="19.53" y="67.10" width="3.22" height="3.58" rx="0.70" opacity="0.70"/></g>
+              <g><rect x="25.18" y="59.86" width="3.22" height="5.04" rx="0.70" opacity="0.71"/><rect x="25.18" y="67.10" width="3.22" height="4.59" rx="0.70" opacity="0.71"/></g>
+              <g><rect x="30.84" y="54.72" width="3.22" height="10.18" rx="0.70" opacity="0.73"/><rect x="30.84" y="67.10" width="3.22" height="10.03" rx="0.70" opacity="0.73"/></g>
+              <g><rect x="36.50" y="52.72" width="3.22" height="12.18" rx="0.70" opacity="0.75"/><rect x="36.50" y="67.10" width="3.22" height="11.50" rx="0.70" opacity="0.75"/></g>
+              <g><rect x="42.15" y="52.81" width="3.22" height="12.09" rx="0.70" opacity="0.77"/><rect x="42.15" y="67.10" width="3.22" height="12.80" rx="0.70" opacity="0.77"/></g>
+              <g><rect x="47.81" y="51.43" width="3.22" height="13.47" rx="0.70" opacity="0.79"/><rect x="47.81" y="67.10" width="3.22" height="14.25" rx="0.70" opacity="0.79"/></g>
+              <g><rect x="53.46" y="45.64" width="3.22" height="19.26" rx="0.70" opacity="0.81"/><rect x="53.46" y="67.10" width="3.22" height="18.75" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="59.12" y="51.07" width="3.22" height="13.83" rx="0.70" opacity="0.82"/><rect x="59.12" y="67.10" width="3.22" height="12.75" rx="0.70" opacity="0.82"/></g>
+              <g><rect x="64.78" y="36.94" width="3.22" height="27.96" rx="0.70" opacity="0.81"/><rect x="64.78" y="67.10" width="3.22" height="23.45" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="70.43" y="48.37" width="3.22" height="16.53" rx="0.70" opacity="0.81"/><rect x="70.43" y="67.10" width="3.22" height="16.05" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="76.09" y="48.94" width="3.22" height="15.96" rx="0.70" opacity="0.79"/><rect x="76.09" y="67.10" width="3.22" height="14.68" rx="0.70" opacity="0.79"/></g>
+              <g><rect x="81.74" y="53.49" width="3.22" height="11.41" rx="0.70" opacity="0.78"/><rect x="81.74" y="67.10" width="3.22" height="11.81" rx="0.70" opacity="0.78"/></g>
+              <g><rect x="87.40" y="52.89" width="3.22" height="12.01" rx="0.70" opacity="0.77"/><rect x="87.40" y="67.10" width="3.22" height="13.41" rx="0.70" opacity="0.77"/></g>
+              <g><rect x="93.05" y="54.56" width="3.22" height="10.34" rx="0.70" opacity="0.76"/><rect x="93.05" y="67.10" width="3.22" height="9.79" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="98.71" y="55.53" width="3.22" height="9.37" rx="0.70" opacity="0.76"/><rect x="98.71" y="67.10" width="3.22" height="9.92" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="104.37" y="49.94" width="3.22" height="14.96" rx="0.70" opacity="0.77"/><rect x="104.37" y="67.10" width="3.22" height="15.09" rx="0.70" opacity="0.77"/></g>
+              <g><rect x="110.02" y="50.58" width="3.22" height="14.32" rx="0.70" opacity="0.79"/><rect x="110.02" y="67.10" width="3.22" height="15.87" rx="0.70" opacity="0.79"/></g>
+              <g><rect x="115.68" y="42.52" width="3.22" height="22.38" rx="0.70" opacity="0.81"/><rect x="115.68" y="67.10" width="3.22" height="19.67" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="121.33" y="51.98" width="3.22" height="12.92" rx="0.70" opacity="0.84"/><rect x="121.33" y="67.10" width="3.22" height="13.70" rx="0.70" opacity="0.84"/></g>
+              <g><rect x="126.99" y="43.96" width="3.22" height="20.94" rx="0.70" opacity="0.86"/><rect x="126.99" y="67.10" width="3.22" height="21.13" rx="0.70" opacity="0.86"/></g>
+              <g><rect x="132.65" y="48.49" width="3.22" height="16.41" rx="0.70" opacity="0.88"/><rect x="132.65" y="67.10" width="3.22" height="16.12" rx="0.70" opacity="0.88"/></g>
+              <g><rect x="138.30" y="34.32" width="3.22" height="30.58" rx="0.70" opacity="0.89"/><rect x="138.30" y="67.10" width="3.22" height="34.42" rx="0.70" opacity="0.89"/></g>
+              <g><rect x="143.96" y="41.88" width="3.22" height="23.02" rx="0.70" opacity="0.89"/><rect x="143.96" y="67.10" width="3.22" height="20.90" rx="0.70" opacity="0.89"/></g>
+              <g><rect x="149.61" y="26.33" width="3.22" height="38.57" rx="0.70" opacity="0.88"/><rect x="149.61" y="67.10" width="3.22" height="34.86" rx="0.70" opacity="0.88"/></g>
+              <g><rect x="155.27" y="44.65" width="3.22" height="20.25" rx="0.70" opacity="0.87"/><rect x="155.27" y="67.10" width="3.22" height="17.71" rx="0.70" opacity="0.87"/></g>
+              <g><rect x="160.93" y="41.41" width="3.22" height="23.49" rx="0.70" opacity="0.85"/><rect x="160.93" y="67.10" width="3.22" height="25.66" rx="0.70" opacity="0.85"/></g>
+              <g><rect x="166.58" y="43.29" width="3.22" height="21.61" rx="0.70" opacity="0.84"/><rect x="166.58" y="67.10" width="3.22" height="20.13" rx="0.70" opacity="0.84"/></g>
+              <g><rect x="172.24" y="46.17" width="3.22" height="18.73" rx="0.70" opacity="0.84"/><rect x="172.24" y="67.10" width="3.22" height="16.56" rx="0.70" opacity="0.84"/></g>
+              <g><rect x="177.89" y="35.71" width="3.22" height="29.19" rx="0.70" opacity="0.85"/><rect x="177.89" y="67.10" width="3.22" height="30.27" rx="0.70" opacity="0.85"/></g>
+              <g><rect x="183.55" y="47.88" width="3.22" height="17.02" rx="0.70" opacity="0.86"/><rect x="183.55" y="67.10" width="3.22" height="15.40" rx="0.70" opacity="0.86"/></g>
+              <g><rect x="189.21" y="37.36" width="3.22" height="27.54" rx="0.70" opacity="0.89"/><rect x="189.21" y="67.10" width="3.22" height="29.03" rx="0.70" opacity="0.89"/></g>
+              <g><rect x="194.86" y="47.10" width="3.22" height="17.80" rx="0.70" opacity="0.92"/><rect x="194.86" y="67.10" width="3.22" height="19.12" rx="0.70" opacity="0.92"/></g>
+              <g><rect x="200.52" y="16.89" width="3.22" height="48.01" rx="0.70" opacity="0.95"/><rect x="200.52" y="67.10" width="3.22" height="47.83" rx="0.70" opacity="0.95"/></g>
+              <g><rect x="206.17" y="29.02" width="3.22" height="35.88" rx="0.70" opacity="0.98"/><rect x="206.17" y="67.10" width="3.22" height="34.34" rx="0.70" opacity="0.98"/></g>
+              <g><rect x="211.83" y="26.87" width="3.22" height="38.03" rx="0.70" opacity="1.00"/><rect x="211.83" y="67.10" width="3.22" height="40.65" rx="0.70" opacity="1.00"/></g>
+              <g><rect x="217.48" y="25.79" width="3.22" height="39.11" rx="0.70" opacity="1.00"/><rect x="217.48" y="67.10" width="3.22" height="41.10" rx="0.70" opacity="1.00"/></g>
+              <g><rect x="223.14" y="29.39" width="3.22" height="35.51" rx="0.70" opacity="1.00"/><rect x="223.14" y="67.10" width="3.22" height="36.82" rx="0.70" opacity="1.00"/></g>
+              <g><rect x="228.80" y="18.52" width="3.22" height="46.38" rx="0.70" opacity="1.00"/><rect x="228.80" y="67.10" width="3.22" height="46.81" rx="0.70" opacity="1.00"/></g>
+              <g><rect x="234.45" y="25.92" width="3.22" height="38.98" rx="0.70" opacity="0.98"/><rect x="234.45" y="67.10" width="3.22" height="38.89" rx="0.70" opacity="0.98"/></g>
+              <g><rect x="240.11" y="18.66" width="3.22" height="46.24" rx="0.70" opacity="0.96"/><rect x="240.11" y="67.10" width="3.22" height="40.88" rx="0.70" opacity="0.96"/></g>
+              <g><rect x="245.76" y="27.00" width="3.22" height="37.90" rx="0.70" opacity="0.94"/><rect x="245.76" y="67.10" width="3.22" height="37.23" rx="0.70" opacity="0.94"/></g>
+              <g><rect x="251.42" y="25.97" width="3.22" height="38.93" rx="0.70" opacity="0.92"/><rect x="251.42" y="67.10" width="3.22" height="40.26" rx="0.70" opacity="0.92"/></g>
+              <g><rect x="257.08" y="32.63" width="3.22" height="32.27" rx="0.70" opacity="0.91"/><rect x="257.08" y="67.10" width="3.22" height="33.67" rx="0.70" opacity="0.91"/></g>
+              <g><rect x="262.73" y="30.60" width="3.22" height="34.30" rx="0.70" opacity="0.91"/><rect x="262.73" y="67.10" width="3.22" height="28.94" rx="0.70" opacity="0.91"/></g>
+              <g><rect x="268.39" y="41.40" width="3.22" height="23.50" rx="0.70" opacity="0.91"/><rect x="268.39" y="67.10" width="3.22" height="22.93" rx="0.70" opacity="0.91"/></g>
+              <g><rect x="274.04" y="36.03" width="3.22" height="28.87" rx="0.70" opacity="0.92"/><rect x="274.04" y="67.10" width="3.22" height="30.59" rx="0.70" opacity="0.92"/></g>
+              <g><rect x="279.70" y="34.41" width="3.22" height="30.49" rx="0.70" opacity="0.94"/><rect x="279.70" y="67.10" width="3.22" height="31.23" rx="0.70" opacity="0.94"/></g>
+              <g><rect x="285.36" y="32.10" width="3.22" height="32.80" rx="0.70" opacity="0.95"/><rect x="285.36" y="67.10" width="3.22" height="34.33" rx="0.70" opacity="0.95"/></g>
+              <g><rect x="291.01" y="32.24" width="3.22" height="32.66" rx="0.70" opacity="0.96"/><rect x="291.01" y="67.10" width="3.22" height="28.57" rx="0.70" opacity="0.96"/></g>
+              <g><rect x="296.67" y="29.63" width="3.22" height="35.27" rx="0.70" opacity="0.97"/><rect x="296.67" y="67.10" width="3.22" height="40.85" rx="0.70" opacity="0.97"/></g>
+              <g><rect x="302.32" y="21.50" width="3.22" height="43.40" rx="0.70" opacity="0.97"/><rect x="302.32" y="67.10" width="3.22" height="49.12" rx="0.70" opacity="0.97"/></g>
+              <g><rect x="307.98" y="32.21" width="3.22" height="32.69" rx="0.70" opacity="0.96"/><rect x="307.98" y="67.10" width="3.22" height="31.90" rx="0.70" opacity="0.96"/></g>
+              <g><rect x="313.64" y="23.84" width="3.22" height="41.06" rx="0.70" opacity="0.95"/><rect x="313.64" y="67.10" width="3.22" height="43.36" rx="0.70" opacity="0.95"/></g>
+              <g><rect x="319.29" y="30.82" width="3.22" height="34.08" rx="0.70" opacity="0.93"/><rect x="319.29" y="67.10" width="3.22" height="29.23" rx="0.70" opacity="0.93"/></g>
+              <g><rect x="324.95" y="24.66" width="3.22" height="40.24" rx="0.70" opacity="0.91"/><rect x="324.95" y="67.10" width="3.22" height="38.74" rx="0.70" opacity="0.91"/></g>
+              <g><rect x="330.60" y="41.45" width="3.22" height="23.45" rx="0.70" opacity="0.89"/><rect x="330.60" y="67.10" width="3.22" height="23.39" rx="0.70" opacity="0.89"/></g>
+              <g><rect x="336.26" y="43.31" width="3.22" height="21.59" rx="0.70" opacity="0.87"/><rect x="336.26" y="67.10" width="3.22" height="22.54" rx="0.70" opacity="0.87"/></g>
+              <g><rect x="341.91" y="47.67" width="3.22" height="17.23" rx="0.70" opacity="0.87"/><rect x="341.91" y="67.10" width="3.22" height="18.13" rx="0.70" opacity="0.87"/></g>
+              <g><rect x="347.57" y="42.50" width="3.22" height="22.40" rx="0.70" opacity="0.88"/><rect x="347.57" y="67.10" width="3.22" height="23.51" rx="0.70" opacity="0.88"/></g>
+              <g><rect x="353.23" y="44.20" width="3.22" height="20.70" rx="0.70" opacity="0.89"/><rect x="353.23" y="67.10" width="3.22" height="21.31" rx="0.70" opacity="0.89"/></g>
+              <g><rect x="358.88" y="22.90" width="3.22" height="42.00" rx="0.70" opacity="0.91"/><rect x="358.88" y="67.10" width="3.22" height="41.29" rx="0.70" opacity="0.91"/></g>
+              <g><rect x="364.54" y="36.00" width="3.22" height="28.90" rx="0.70" opacity="0.93"/><rect x="364.54" y="67.10" width="3.22" height="27.77" rx="0.70" opacity="0.93"/></g>
+              <g><rect x="370.19" y="36.76" width="3.22" height="28.14" rx="0.70" opacity="0.95"/><rect x="370.19" y="67.10" width="3.22" height="29.33" rx="0.70" opacity="0.95"/></g>
+              <g><rect x="375.85" y="27.69" width="3.22" height="37.21" rx="0.70" opacity="0.96"/><rect x="375.85" y="67.10" width="3.22" height="41.04" rx="0.70" opacity="0.96"/></g>
+              <g><rect x="381.51" y="30.34" width="3.22" height="34.56" rx="0.70" opacity="0.95"/><rect x="381.51" y="67.10" width="3.22" height="31.11" rx="0.70" opacity="0.95"/></g>
+              <g><rect x="387.16" y="33.05" width="3.22" height="31.85" rx="0.70" opacity="0.93"/><rect x="387.16" y="67.10" width="3.22" height="31.29" rx="0.70" opacity="0.93"/></g>
+              <g><rect x="392.82" y="43.82" width="3.22" height="21.08" rx="0.70" opacity="0.90"/><rect x="392.82" y="67.10" width="3.22" height="21.05" rx="0.70" opacity="0.90"/></g>
+              <g><rect x="398.47" y="41.14" width="3.22" height="23.76" rx="0.70" opacity="0.87"/><rect x="398.47" y="67.10" width="3.22" height="22.99" rx="0.70" opacity="0.87"/></g>
+              <g><rect x="404.13" y="51.22" width="3.22" height="13.68" rx="0.70" opacity="0.83"/><rect x="404.13" y="67.10" width="3.22" height="13.22" rx="0.70" opacity="0.83"/></g>
+              <g><rect x="409.79" y="43.35" width="3.22" height="21.55" rx="0.70" opacity="0.79"/><rect x="409.79" y="67.10" width="3.22" height="21.26" rx="0.70" opacity="0.79"/></g>
+              <g><rect x="415.44" y="51.45" width="3.22" height="13.45" rx="0.70" opacity="0.76"/><rect x="415.44" y="67.10" width="3.22" height="11.27" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="421.10" y="52.98" width="3.22" height="11.92" rx="0.70" opacity="0.75"/><rect x="421.10" y="67.10" width="3.22" height="12.36" rx="0.70" opacity="0.75"/></g>
+              <g><rect x="426.75" y="57.08" width="3.22" height="7.82" rx="0.70" opacity="0.75"/><rect x="426.75" y="67.10" width="3.22" height="7.37" rx="0.70" opacity="0.75"/></g>
+              <g><rect x="432.41" y="54.67" width="3.22" height="10.23" rx="0.70" opacity="0.77"/><rect x="432.41" y="67.10" width="3.22" height="9.94" rx="0.70" opacity="0.77"/></g>
+              <g><rect x="438.07" y="50.02" width="3.22" height="14.88" rx="0.70" opacity="0.79"/><rect x="438.07" y="67.10" width="3.22" height="14.65" rx="0.70" opacity="0.79"/></g>
+              <g><rect x="443.72" y="45.41" width="3.22" height="19.49" rx="0.70" opacity="0.81"/><rect x="443.72" y="67.10" width="3.22" height="19.72" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="449.38" y="42.18" width="3.22" height="22.72" rx="0.70" opacity="0.83"/><rect x="449.38" y="67.10" width="3.22" height="21.63" rx="0.70" opacity="0.83"/></g>
+              <g><rect x="455.03" y="48.74" width="3.22" height="16.16" rx="0.70" opacity="0.84"/><rect x="455.03" y="67.10" width="3.22" height="16.19" rx="0.70" opacity="0.84"/></g>
+              <g><rect x="460.69" y="37.68" width="3.22" height="27.22" rx="0.70" opacity="0.83"/><rect x="460.69" y="67.10" width="3.22" height="25.37" rx="0.70" opacity="0.83"/></g>
+              <g><rect x="466.35" y="48.95" width="3.22" height="15.95" rx="0.70" opacity="0.81"/><rect x="466.35" y="67.10" width="3.22" height="17.10" rx="0.70" opacity="0.81"/></g>
+              <g><rect x="472.00" y="49.96" width="3.22" height="14.94" rx="0.70" opacity="0.78"/><rect x="472.00" y="67.10" width="3.22" height="13.58" rx="0.70" opacity="0.78"/></g>
+              <g><rect x="477.66" y="56.14" width="3.22" height="8.76" rx="0.70" opacity="0.76"/><rect x="477.66" y="67.10" width="3.22" height="7.63" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="483.31" y="52.45" width="3.22" height="12.45" rx="0.70" opacity="0.75"/><rect x="483.31" y="67.10" width="3.22" height="14.15" rx="0.70" opacity="0.75"/></g>
+              <g><rect x="488.97" y="52.60" width="3.22" height="12.30" rx="0.70" opacity="0.76"/><rect x="488.97" y="67.10" width="3.22" height="12.46" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="494.62" y="49.35" width="3.22" height="15.55" rx="0.70" opacity="0.78"/><rect x="494.62" y="67.10" width="3.22" height="13.22" rx="0.70" opacity="0.78"/></g>
+              <g><rect x="500.28" y="52.56" width="3.22" height="12.34" rx="0.70" opacity="0.78"/><rect x="500.28" y="67.10" width="3.22" height="12.50" rx="0.70" opacity="0.78"/></g>
+              <g><rect x="505.94" y="50.22" width="3.22" height="14.68" rx="0.70" opacity="0.76"/><rect x="505.94" y="67.10" width="3.22" height="14.80" rx="0.70" opacity="0.76"/></g>
+              <g><rect x="511.59" y="56.54" width="3.22" height="8.36" rx="0.70" opacity="0.73"/><rect x="511.59" y="67.10" width="3.22" height="8.24" rx="0.70" opacity="0.73"/></g>
+              <g><rect x="517.25" y="61.04" width="3.22" height="3.86" rx="0.70" opacity="0.70"/><rect x="517.25" y="67.10" width="3.22" height="3.73" rx="0.70" opacity="0.70"/></g>
+              <g><rect x="522.90" y="62.43" width="3.22" height="2.47" rx="0.70" opacity="0.69"/><rect x="522.90" y="67.10" width="3.22" height="2.12" rx="0.70" opacity="0.69"/></g>
+              <g><rect x="528.56" y="63.67" width="3.22" height="1.23" rx="0.70" opacity="0.68"/><rect x="528.56" y="67.10" width="3.22" height="1.17" rx="0.70" opacity="0.68"/></g>
+            </g>
+            </svg>
+          </div>
+          <h2>«Здравствуйте. Повесьте кейс на шею, пожалуйста».</h2>
+          <p class="callout">«Скажите, что вы хотите, пожалуйста».</p>
+          <p>Деньги? Любовь? Новую жизнь?</p>
+          <p>Просто произнесите своё желание.</p>
+          <p class="sequence"><strong>МАРШРУТ ПОСТРОЕН.</strong></p>
+          <button class="motion-toggle" data-motion="" type="button">Остановить сигнал</button>
+        </div>
+      </div>
+    </section>
+    <figure class="story-scene city-scene">
+      <img width="2720" height="1530" alt="Одинокий человек идёт по дождливой ночной улице" class="scene-image" decoding="async" loading="lazy" src="assets/night-city.jpg"/>
+      <div class="scene-shade">
+      </div>
+      <figcaption><span class="scene-kicker">МАРШРУТ ПОСТРОЕН</span><p><span>Ты выбираешь желание.</span> <span>Кто выбирает маршрут?</span></p></figcaption>
+    </figure>
+    <section tabindex="-1" class="section" data-title="О рассказе" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">03 / 10</span>
+          <span class="label">О рассказе</span>
+        </div>
+        <h2 class="about-title">Всё началось с подарка мертвеца</h2>
+        <div class="about-grid">
+          <div class="prose about-first">
+            <p>После очередной смены водитель скорой помощи Сергей получает необычный сувенир — беспроводные наушники, ещё недавно принадлежавшие человеку, погибшему от удара электрическим током.</p>
+            <p>Чёрный треугольный кейс, красные индикаторы зарядки, странный символ на корпусе. На первый взгляд — просто неизвестная модель современного гаджета.</p>
+            <p>Но стоит Сергею подключить наушники к смартфону, как приятный женский голос задаёт ему вопрос:</p>
+            <p class="callout">«Скажите, что вы хотите, пожалуйста».</p>
+          </div>
+          <figure class="sergey-figure">
+            <img width="1200" height="800" alt="Сергей после смены сидит в автомобиле" class="sergey-image" decoding="async" loading="lazy" src="assets/sergey.webp"/>
+            <figcaption class="caption">Сергей. Обычный человек. Необыкновенный шанс.</figcaption>
+          </figure>
+          <div class="prose about-second">
+            <p>Вскоре Сергей обнаруживает, что загадочное устройство способно гораздо на большее, чем воспроизведение музыки. Оно знает, как привести его к деньгам, успеху, любви — ко всему, чего ему так не хватало.</p>
+            <p>Нужно только довериться голосу и точно следовать его указаниям.</p>
+            <p>Жизнь, о которой Сергей прежде мог лишь мечтать, становится реальностью. И с каждым исполненным желанием на корпусе чёрного кейса гаснет ещё один красный огонёк.</p>
+            <p class="callout">Но что произойдёт, когда погаснет последний?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div aria-hidden="true" class="signal-divider divider-audio">
+      <img width="540" height="132" class="signal-graphic" src="assets/audio-wave-fine.svg" alt="" aria-hidden="true" decoding="async"/>
+    </div>
+    <section tabindex="-1" class="section" data-title="Устройство" id="device">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">04 / 10</span>
+          <span class="label">Неизвестное устройство</span>
+        </div>
+        <div class="device-visual">
+          <div class="device-head">
+            <h2>Это не просто наушники</h2>
+            <div class="prose">
+              <p>Матово-чёрный треугольный кейс. Десять красных индикаторов. Загадочный золотой символ, напоминающий перевёрнутую букву «А».</p>
+              <p>Ни названия производителя, ни разъёма для зарядки. Ни единого упоминания в интернете.</p>
+              <p>И голос, который, кажется, знает ответы на все вопросы.</p>
+            </div>
+          </div>
+          <figure>
+            <img width="1400" height="1168" alt="Наушники, цепочка и таинственный символ — фрагмент оригинальной обложки" class="device-art" decoding="async" loading="lazy" src="assets/device.webp"/>
+            <figcaption class="caption">Фрагмент оригинальной обложки</figcaption>
+            <span aria-hidden="true" class="device-light"></span>
+          </figure>
+          <div class="device-grid">
+            <article class="detail">
+              <div class="num">01 / ROUTE</div>
+              <h3>Построение маршрута</h3>
+              <p>Устройство знает, где и когда вы должны оказаться, чтобы получить желаемое.</p>
+            </article>
+            <article class="detail">
+              <div class="num">02 / PRECISION</div>
+              <h3>Невероятная точность</h3>
+              <p>Каждый поворот. Каждая остановка. Каждая секунда имеют значение.</p>
+            </article>
+            <article class="detail">
+              <div class="num">03 / ASSISTANT</div>
+              <h3>Персональный ассистент</h3>
+              <p>Голос способен подсказывать не только маршрут, но и слова, которые необходимо произнести.</p>
+            </article>
+            <article class="detail">
+              <div class="num">04 / CHARGE</div>
+              <h3>Ограниченный заряд</h3>
+              <p>Каждое исполненное желание приближает момент, когда погаснет последний огонёк.</p>
+            </article>
+          </div>
+        </div>
+        <div class="unknown">
+          <div>Происхождение устройства
+            <strong>НЕИЗВЕСТНО</strong>
+          </div>
+          <div>Производитель
+            <strong>НЕИЗВЕСТЕН</strong>
+          </div>
+          <div>Предел возможностей
+            <strong>НЕИЗВЕСТЕН</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="quote-transition textured">
+      <div class="wrap">
+        <p>Самые опасные обещания — те, которые действительно исполняются.</p>
+        <div aria-hidden="true" class="signal-divider divider-eq">
+          <img width="540" height="112" class="signal-graphic" src="assets/audio-equalizer.svg" alt="" aria-hidden="true" decoding="async"/>
+        </div>
+      </div>
+    </aside>
+    <section tabindex="-1" class="section" data-title="Выбор желания" id="wishes">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">05 / 10</span>
+          <span class="label">Скажите, что вы хотите</span>
+        </div>
+        <div class="game">
+          <div class="charge-row">
+            <span class="label"><span aria-hidden="true" class="red">ᛒ</span> Устройство подключено</span>
+            <span class="game-charge-label">ЗАРЯД ИГРЫ</span>
+            <span class="small" id="gamePercent" title="Отдельный заряд игрового сценария">100%</span>
+          </div>
+          <div aria-hidden="true" class="bars" id="gameBars">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+          <h2>Скажите, что вы хотите, пожалуйста.</h2>
+          <p class="prompt">Выберите своё желание.</p>
+          <div aria-label="Желания" class="choices" role="group">
+            <button aria-pressed="false" class="choice" data-wish="0" type="button"><img width="256" height="245" alt="" class="wish-icon" decoding="async" src="assets/wish-money.webp"/>Деньги</button>
+            <button aria-pressed="false" class="choice" data-wish="1" type="button"><img width="256" height="250" alt="" class="wish-icon" decoding="async" src="assets/wish-love.webp"/>Любовь</button>
+            <button aria-pressed="false" class="choice" data-wish="2" type="button"><img width="256" height="254" alt="" class="wish-icon" decoding="async" src="assets/wish-freedom.webp"/>Свобода</button>
+            <button aria-pressed="false" class="choice" data-wish="3" type="button"><img width="237" height="256" alt="" class="wish-icon" decoding="async" src="assets/wish-dream.webp"/>Идеальная жизнь</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true" class="reply" id="reply">
+            <p class="waiting">ОЖИДАНИЕ ЗАПРОСА...</p>
+          </div>
+          <noscript>Для интерактивного выбора включите JavaScript.</noscript>
+        </div>
+      </div>
+    </section>
+    <section tabindex="-1" class="section" data-title="Персонажи" id="characters">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">06 / 10</span>
+          <span class="label">Лица и голоса</span>
+        </div>
+        <h2>У каждого свои желания</h2>
+        <div class="characters">
+          <article class="person">
+            <span class="ordinal">01 / СЕРГЕЙ</span>
+            <div class="character-art">
+              <img width="475" height="420" alt="Сергей — уставший водитель скорой помощи" class="person-crop" decoding="async" loading="lazy" src="assets/sergey-detail.webp"/>
+            </div>
+            <h3>Сергей</h3>
+            <p class="tag">Обычный человек. Необыкновенный шанс.</p>
+            <p>Водитель скорой помощи, уставший от бесконечных смен, съёмной квартиры и необходимости считать деньги. Он мечтает о красивой жизни, финансовой свободе и настоящей любви.</p>
+            <p>Когда судьба предоставляет ему возможность получить всё это, Сергей не собирается от неё отказываться.</p>
+          </article>
+          <article class="person">
+            <span class="ordinal">02 / ИЛОНА</span>
+            <div class="character-art">
+              <svg aria-label="Контрольная точка маршрута" role="img" viewBox="0 0 180 92">
+                <path d="M0 75 Q60 75 77 45 T180 22" fill="none" stroke="#7e292e" stroke-dasharray="3 5" stroke-width="1.2">
+                </path>
+                <circle cx="90" cy="44" fill="none" r="20" stroke="#c5a16a" stroke-width=".8">
+                </circle>
+                <circle cx="90" cy="44" fill="none" r="8" stroke="#c5a16a">
+                </circle>
+                <circle cx="90" cy="44" fill="#c5a16a" r="3">
+                </circle>
+                <path d="M90 15 V30 M90 58 V73 M61 44 H76 M104 44 H119" stroke="#c5a16a" stroke-width=".8">
+                </path>
+              </svg>
+            </div>
+            <h3>Илона</h3>
+            <p class="tag">Девушка, к которой был построен маршрут.</p>
+            <p>Молодая студентка, увлечённая учёбой, появляется в жизни Сергея именно тогда, когда он решает, что одного богатства для счастья недостаточно.</p>
+            <p>Но можно ли найти настоящую любовь по указаниям голосового ассистента?</p>
+          </article>
+          <article class="person voice">
+            <span class="ordinal">03 / ГОЛОС</span>
+            <div class="character-art voice-art">
+              <div class="audio-signal speech-voice">
+                <img width="540" height="132" class="signal-graphic breathing-signal" src="assets/audio-wave-dense.svg" alt="" aria-hidden="true" decoding="async"/>
+              </div>
+            </div>
+            <h3>Голос</h3>
+            <p class="tag">Без лица. Без имени. Без объяснений.</p>
+            <p>Приятный женский голос, звучащий в наушниках. Он всегда вежлив, удивительно точен и, кажется, никогда не ошибается.</p>
+            <p>Он знает, чего хочет Сергей. Знает, как это получить. Но чего хочет он сам?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <div aria-hidden="true" class="signal-divider divider-ecg">
+      <img width="620" height="100" class="signal-graphic" src="assets/ecg-divider.svg" alt="" aria-hidden="true" decoding="async"/>
+    </div>
+    <section tabindex="-1" class="section interlude" data-title="Цена желания" id="price">
+      <figure class="story-scene price-scene">
+        <img width="1599" height="900" alt="Красная линия маршрута ведёт к неизвестному источнику света" class="scene-image" decoding="async" loading="lazy" src="assets/route-destination.webp"/>
+        <div class="scene-shade">
+        </div>
+      </figure>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">07 / 10</span>
+          <span class="label">По ту сторону желаний</span>
+        </div>
+        <h2>У каждого желания есть маршрут.<br/>У каждого маршрута — конечная точка.</h2>
+        <div class="prose">
+          <p>Что, если однажды все препятствия исчезнут?</p>
+          <p>Деньги перестанут быть проблемой. Удача станет закономерностью. Любовь окажется в нескольких минутах ходьбы.</p>
+          <p>Не нужно рисковать, сомневаться, ошибаться. Достаточно слушать голос, который всегда знает правильный ответ.</p>
+          <p class="callout">Но где проходит граница между помощью и контролем?</p>
+          <p>Между свободой выбора и добровольным подчинением? Между исполнением мечты и зависимостью от того, кто её исполняет?</p>
+          <p>«Наушники» — мистический рассказ о человеческих желаниях, искушении властью над собственной судьбой и цене, которую человек может не заметить, пока получает всё, чего хочет.</p>
+        </div>
+      </div>
+    </section>
+    <aside class="quote-transition textured">
+      <div class="wrap">
+        <p>Когда голос ни разу не ошибся, особенно трудно перестать ему доверять</p>
+        <img width="1100" height="114" alt="" class="fading-led" decoding="async" loading="lazy" src="assets/fading-indicators.webp"/>
+      </div>
+    </aside>
+    <section tabindex="-1" class="section" data-title="Фрагмент рассказа" id="excerpt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">08 / 10</span>
+          <span class="label">Ознакомительный фрагмент</span>
+        </div>
+        <article class="excerpt">
+          <h2>Первое подключение</h2>
+          <div class="literary">
+            <p>Сергей вставил необычно маленькие наушники в уши. Сели они идеально. Он посмотрел на коробочку. Она снова радостно сообщила ему своими огоньками о полной зарядке. Он достал смартфон, зашёл в настройки. Блютуз начал поиск и неожиданно быстро нашел новое устройство.</p>
+            <p>— Ух ты! — обрадовался Сергей. — Работают!</p>
+            <p>«Соединить?» — спросил смартфон. Сергей уверенно нажал «Да».</p>
+            <p>«Там, там. Здравствуйте. Повесьте кейс на шею, пожалуйста», — пропел ему в уши очень милый женский голосок.</p>
+            <p>— Погоди ты, — грубо ответил ей Сергей и продолжил копаться в телефоне.</p>
+            <p class="omission">[...]</p>
+            <p>«Спасибо», — без доли эмоции поблагодарил голос. Заиграла в ушах любимая песня. — «Скажите, что вы хотите, пожалуйста», — сказал ставший снова милым голосок.</p>
+            <p>— Домой я хочу, и побыстрее, — пробубнил Сергей и снял машину с ручника.</p>
+            <p>«Там, там, — пропело снова в ушах сквозь музыку. — Маршрут построен».</p>
+          </div>
+          <div class="excerpt-footer">
+            <p class="callout">Это было первое желание Сергея.<br/>Далеко не последнее</p>
+            <a data-story class="btn" href="https://www.litres.ru/book/andrey-tayas/naushniki-72807082/">Продолжить чтение <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section tabindex="-1" class="section" data-title="Об авторе" id="author">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">09 / 10</span>
+          <span class="label">Об авторе</span>
+        </div>
+        <div class="author-box">
+          <div>
+            <h2>Андрей Таяс</h2>
+            <p class="callout">Автор рассказа «Наушники»</p>
+          </div>
+          <div class="prose">
+            <p>В этой истории Андрей обращается к извечной теме человеческого искушения, перенося её в современный мир смартфонов, цифровых технологий и голосовых ассистентов.</p>
+            <p>Повседневная реальность здесь становится пространством для встречи с необъяснимым, а обыкновенный предмет — отправной точкой истории о желаниях, выборе и его последствиях.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section tabindex="-1" class="section final" data-title="Конечная точка" id="read">
+      <figure class="story-scene final-scene">
+        <img width="1672" height="941" alt="Пустая улица в темноте, один красный сигнал светофора" class="scene-image" decoding="async" loading="lazy" src="assets/last-light.webp"/>
+        <div class="scene-shade">
+        </div>
+      </figure>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index">10 / 10</span>
+          <span class="label">Маршрут построен</span>
+        </div>
+        <div class="intro">
+          <span class="label red" aria-hidden="true">Маршрут построен</span>
+          <h2>Ты всё ещё хочешь знать, чем это закончится?</h2>
+          <p>Одна случайная находка.<br/>Один загадочный голос.<br/>Жизнь, о которой можно было только мечтать.</p>
+          <p>И вопрос, на который Сергею ещё предстоит узнать ответ.</p>
+          <img alt="Наушники — обложка книги Андрея Таяса" class="book" height="2048" loading="lazy" src="assets/cover.webp" width="1536"/>
+          <h2 class="book-title">НАУШНИКИ</h2>
+          <p>Андрей Таяс<br/><span class="small">Мистический триллер • 18+</span></p>
+          <a data-story class="btn" href="https://www.litres.ru/book/andrey-tayas/naushniki-72807082/" id="readLink" target="_blank" rel="noopener noreferrer">Читать рассказ <span aria-hidden="true">→</span></a>
+
+          <div class="final-charge">
+            <div aria-hidden="true" class="bars" data-final-bars="">
+              <span class="bar"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+              <span class="bar off"></span>
+            </div>
+            <span class="small">ПОСЛЕДНИЙ ОГОНЁК / 10%</span>
+            <div data-wave="ecg-final">
+              <svg class="signal final-signal" viewBox="-3 -25 1006 190" aria-hidden="true">
+                <path class="signal-glow" d="M0 60 H450 L470 58 L485 64 L500 47 L515 70 L530 60 H1000"/>
+                <path class="signal-path" d="M0 60 H450 L470 58 L485 64 L500 47 L515 70 L530 60 H1000"/>
+                <path class="signal-scan" d="M0 60 H450 L470 58 L485 64 L500 47 L515 70 L530 60 H1000"/>
+              </svg>
+            </div>
+          </div>
+          <p class="closing">Иногда стоит задуматься, прежде чем произнести своё желание.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Андрей Таяс • «Наушники» • 18+</span>
+      <span>Содержит нецензурную брань</span>
+      <button class="motion-toggle" data-motion="" type="button">Остановить сигнал</button>
+    </div>
+  </footer>
+  <template id="wishResult">
+    <div class="answer-copy">
+      <div class="label">Запрос принят</div>
+      <h3>Маршрут построен.</h3>
+      <img width="540" height="112" class="response-signal" src="assets/audio-equalizer.svg" alt=""/>
+      <p></p>
+    </div>
+    <p class="red">Ты готов довериться голосу?</p>
+    <button class="btn secondary" type="button" id="resetWish">Начать заново</button>
+  </template>
+  <script>
+// Единый адрес книги задан в ссылке #readLink. В меню «Фрагмент» остаётся локальным.
+const STORY_URL = document.querySelector('#readLink').href;
+document.querySelectorAll('[data-story]').forEach(link => {
+  link.href = STORY_URL;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const label = link.firstChild.textContent.trim();
+  link.setAttribute('aria-label', label + ' на Литрес (в новой вкладке)');
+});
+
+// В «Подключении» штрихи колеблются вокруг оси исходного SVG.
+// Время идёт только в видимой части страницы. При паузе сохраняем кадр и фазу.
+const wave = document.querySelector('.player-wave');
+const bands = wave.querySelectorAll(':scope > g > g');
+let waveInView = !('IntersectionObserver' in window);
+let waveFrame = null;
+let lastTime = null;
+let waveTime = 0;
+
+function drawWave(now) {
+  if (lastTime !== null) waveTime += Math.min(now - lastTime, 50) / 1000;
+  lastTime = now;
+  const t = waveTime;
+  const attack = Math.min(1, t * 4);
+  const beat = 5.3 * t + 0.7 * Math.sin(2.7 * t);
+  bands.forEach((band, i) => {
+    // Широкий импульс проходит по волне, отдельные штрихи отбивают мелкий ритм.
+    const level = 0.82 + 0.22 * Math.sin(beat - i * 0.17)
+      + 0.12 * Math.sin(10.7 * t + i * 0.38)
+      + 0.10 * Math.sin(15.6 * t - i * 2.4);
+    const scale = 1 + (level - 1) * attack;
+    band.style.transform = 'scaleY(' + scale.toFixed(3) + ')';
+  });
+  waveFrame = requestAnimationFrame(drawWave);
+}
+
+function syncWave() {
+  const play = waveInView && !document.hidden && !document.body.classList.contains('paused');
+  if (play && waveFrame === null) {
+    waveFrame = requestAnimationFrame(drawWave);
+  } else if (!play && waveFrame !== null) {
+    cancelAnimationFrame(waveFrame);
+    waveFrame = null;
+    lastTime = null;
+  }
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    waveInView = entry.isIntersecting;
+    syncWave();
+  }).observe(wave);
+}
+document.addEventListener('visibilitychange', syncWave);
+
+// Пауза останавливает и декоративный сигнал, и плавную прокрутку.
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const toggles = document.querySelectorAll('[data-motion]');
+let manualPause = false;
+function updateMotion() {
+  const paused = manualPause || motionPreference.matches;
+  document.body.classList.toggle('paused', paused);
+  syncWave();
+  toggles.forEach(button => {
+    button.textContent = paused ? 'Активировать сигнал' : 'Остановить сигнал';
+    button.setAttribute('aria-label', button.textContent);
+    if (motionPreference.matches) {
+      button.setAttribute('aria-disabled', 'true');
+      button.title = 'Анимация отключена в настройках системы';
+    } else {
+      button.removeAttribute('aria-disabled');
+      button.removeAttribute('title');
+    }
+  });
+}
+toggles.forEach(button => button.addEventListener('click', () => {
+  if (motionPreference.matches) return;
+  manualPause = !manualPause;
+  updateMotion();
+}));
+motionPreference.addEventListener('change', updateMotion);
+updateMotion();
+
+// Навигация в той же шапке на всех ширинах.
+const header = document.querySelector('.top');
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+const compact = matchMedia('(max-width: 880px)');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Закрыть навигацию' : 'Открыть навигацию');
+}
+function placeMenu() {
+  toggleMenu(false);
+  const row = header.querySelector('.top-inner');
+  if (compact.matches) row.append(menu, nav);
+  else row.querySelector('.brand').after(menu, nav);
+}
+placeMenu();
+compact.addEventListener('change', placeMenu);
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (event.target !== menu && !nav.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus({preventScroll: true});
+  }
+});
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+}).observe(header);
+
+function lightBars(container, count) {
+  [...container.children].forEach((bar, index) => bar.classList.toggle('off', index >= count));
+}
+
+// Десять разделов. Промежуточные сцены остаются в предыдущем разделе.
+const sections = [...document.querySelectorAll('main > section')];
+const slider = document.querySelector('#sectionSlider');
+const scrollBars = document.querySelectorAll('[data-scroll-bars]');
+const topPercent = document.querySelector('#topPercent');
+const chargePercent = document.querySelector('#chargePercent');
+const sectionNumber = document.querySelector('#sectionNumber');
+const sectionTitle = document.querySelector('#sectionTitle');
+const chargeStatus = document.querySelector('#chargeStatus');
+let active = -1;
+let dragging = false;
+let destination = null;
+let frame;
+
+function showSection(index) {
+  if (active === index) return;
+  active = index;
+  const current = sections[index];
+  const count = sections.length - index;
+  for (const row of scrollBars) lightBars(row, count);
+  chargePercent.textContent = topPercent.textContent = count * 10 + '%';
+  sectionNumber.textContent = 'Экран ' + (index + 1) + ' из 10';
+  sectionTitle.textContent = current.dataset.title;
+  chargeStatus.textContent = count <= 2 ? 'Низкий заряд' : count <= 5 ? 'Заряд снижается' : 'Устройство активно';
+  slider.value = index + 1;
+  slider.setAttribute('aria-valuetext', (index + 1) + ' из 10: ' + current.dataset.title);
+  for (const link of nav.querySelectorAll('a:not([data-story])')) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function syncScroll() {
+  frame = 0;
+  if (dragging) return;
+  const line = Math.max(header.offsetHeight + 2, Math.min(360, innerHeight * .35));
+  let index = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= line) index = i;
+  });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = sections.length - 1;
+  if (destination !== null && destination !== index) return;
+  destination = null;
+  showSection(index);
+}
+function queueScroll() {
+  if (!frame) frame = requestAnimationFrame(syncScroll);
+}
+function releaseNavigation() {
+  destination = null;
+  queueScroll();
+}
+window.addEventListener('scroll', queueScroll, {passive: true});
+window.addEventListener('scrollend', releaseNavigation);
+window.addEventListener('pageshow', releaseNavigation);
+window.addEventListener('resize', releaseNavigation);
+window.addEventListener('wheel', releaseNavigation, {passive: true});
+window.addEventListener('pointerdown', releaseNavigation, {passive: true});
+window.addEventListener('keydown', event => {
+  if (event.target !== slider) releaseNavigation();
+});
+function goToSection() {
+  destination = Number(slider.value) - 1;
+  showSection(destination);
+  sections[destination].scrollIntoView({block: 'start'});
+  queueScroll();
+}
+slider.addEventListener('pointerdown', () => { dragging = true });
+slider.addEventListener('input', () => {
+  if (dragging) showSection(Number(slider.value) - 1);
+  else goToSection();
+});
+window.addEventListener('pointerup', () => {
+  if (!dragging) return;
+  dragging = false;
+  goToSection();
+});
+slider.addEventListener('pointercancel', () => {
+  dragging = false;
+  releaseNavigation();
+});
+syncScroll();
+
+// Заряд выбора независим от прокрутки и размеров окна.
+const replies = [
+  "Больше не придётся считать деньги. Нужно лишь оказаться в нужном месте в нужное время.",
+  "Где-то есть человек, которого ты ищешь. Осталось выяснить, как к нему попасть.",
+  "Можно оставить прежнюю жизнь позади. Но кто будет определять твой следующий шаг?",
+  "Всё, о чём ты мечтаешь, может стать реальностью. Уточни, чего ты хочешь в первую очередь."
+];
+const choices = [...document.querySelectorAll('[data-wish]')];
+const reply = document.querySelector('#reply');
+const gameBars = document.querySelector('#gameBars');
+const gamePercent = document.querySelector('#gamePercent');
+const waiting = reply.firstElementChild;
+const result = document.querySelector('#wishResult');
+function selectWish(button) {
+  choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  lightBars(gameBars, button ? 9 : 10);
+  gamePercent.textContent = button ? '90%' : '100%';
+  if (!button) {
+    reply.replaceChildren(waiting);
+    choices[0].focus({preventScroll: true});
+    document.querySelector('.choices').scrollIntoView({block: 'nearest'});
+    return;
+  }
+  const answer = result.content.cloneNode(true);
+  answer.querySelector('.answer-copy p').textContent = replies[Number(button.dataset.wish)];
+  reply.replaceChildren(answer);
+  const bottom = reply.getBoundingClientRect().bottom;
+  if (bottom > innerHeight - 24) reply.scrollIntoView({block: 'nearest'});
+}
+choices.forEach(button => button.addEventListener('click', () => selectWish(button)));
+reply.addEventListener('click', event => {
+  if (event.target.closest('#resetWish')) selectWish(null);
+});
+
+// Всё содержимое доступно до анимации, в том числе без IntersectionObserver.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!document.body.classList.contains('paused')) entry.target.classList.add('reveal-in');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .12});
+  document.querySelectorAll('.story-scene, .sergey-figure, #connection').forEach(el => observer.observe(el));
+}
+  </script>
+</body>
+</html>

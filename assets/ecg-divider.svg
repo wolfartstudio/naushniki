@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 100" width="620" height="100">
+<defs>
+ <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <stop offset="0" stop-color="#8d2633"/><stop offset=".48" stop-color="#f26b61"/><stop offset="1" stop-color="#d83d47"/>
+ </linearGradient>
+ <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+ <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/>
+ </linearGradient>
+ <mask id="edge"><rect width="620" height="100" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#edge)" fill="url(#signal)"><path d="M0 50 H182 Q192 50 197 44 Q202 38 207 50 H220 L228 56 L235 14 L244 83 L251 50 H270 Q285 50 294 37 Q303 32 313 50 H620" stroke="url(#signal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+</svg>
